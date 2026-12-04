@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-mode="system" data-palette="ocean">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#eff6ff">
+  <meta name="description" content="A multilingual Vercel multi-service starter with parallel distributed compute demos.">
+  <title>Distributed Compute Console</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script defer src="https://unpkg.com/htmx.org@2.0.11"></script>
+  <script defer src="/assets/alpine-components.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/csp@3.17.5/dist/cdn.min.js"></script>
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Distributed Compute Console home">
+        <span class="brand-mark" aria-hidden="true">DC</span>
+        <span>Distributed Compute</span>
+      </a>
+      <div class="settings" aria-label="Display settings">
+        <label class="control">
+          <span data-i18n="language">Language</span>
+          <select id="language-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="ne">नेपाली</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="zh">简体中文</option>
+            <option value="ko">한국어</option>
+          </select>
+        </label>
+        <label class="control">
+          <span data-i18n="appearance">Appearance</span>
+          <select id="mode-select" aria-label="Appearance">
+            <option value="system" data-i18n="system">System</option>
+            <option value="light" data-i18n="light">Light</option>
+            <option value="dark" data-i18n="dark">Dark</option>
+          </select>
+        </label>
+        <label class="control">
+          <span data-i18n="palette">Color</span>
+          <select id="palette-select" aria-label="Color palette">
+            <option value="ocean" data-i18n="ocean">Ocean</option>
+            <option value="forest" data-i18n="forest">Forest</option>
+            <option value="sunset" data-i18n="sunset">Sunset</option>
+            <option value="violet" data-i18n="violet">Violet</option>
+            <option value="mono" data-i18n="mono">Monochrome</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow" data-i18n="eyebrow">VERCEL CONTAINER SERVICES · STARTER TEMPLATE</p>
+        <h1 data-i18n="title">One interface. Five backend runtimes.</h1>
+        <p class="intro" data-i18n="intro">Run parallel compute requests against independent services, inspect their health, and extend each runtime behind a single same-origin API.</p>
+        <div class="hero-meta">
+          <span class="tag">HTML · HTMX · Alpine.js</span>
+          <span class="tag">Promise.allSettled()</span>
+          <span class="tag">6 languages</span>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="controls-heading">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow" data-i18n="controlEyebrow">ORCHESTRATION</p>
+            <h2 id="controls-heading" data-i18n="controlTitle">Parallel service check</h2>
+          </div>
+          <span id="run-state" class="state idle" role="status" aria-live="polite" data-i18n="idle">Ready</span>
+        </div>
+        <p class="muted" data-i18n="controlText">The browser sends five small calculations concurrently. Each runtime computes the same deterministic checksum, and one failure does not hide the other results.</p>
+        <div class="actions">
+          <button id="run-button" class="primary" type="button" data-i18n="run">Run all services</button>
+          <button id="clear-button" class="secondary" type="button" data-i18n="clear">Clear results</button>
+        </div>
+        <div class="summary-row" aria-live="polite">
+          <div><span class="summary-label" data-i18n="total">Total</span><strong id="total-time">—</strong></div>
+          <div><span class="summary-label" data-i18n="successful">Successful</span><strong id="success-count">—</strong></div>
+          <div><span class="summary-label" data-i18n="failed">Failed</span><strong id="failure-count">—</strong></div>
+        </div>
+      </section>
+
+      <section class="service-grid" id="service-grid" aria-label="Backend services">
+        <article class="service-card" data-service="php">
+          <div class="card-heading"><span class="runtime-icon php">PHP</span><span class="card-status pending" data-i18n="notChecked">Not checked</span></div>
+          <h3>Laravel PHP</h3><p data-i18n="phpDesc">Laravel 13 · FrankenPHP</p>
+          <code>/api/php/compute</code><pre class="result" id="result-php" data-i18n="waiting">Waiting for a request</pre>
+          <button class="text-button" type="button" hx-get="/api/php/health" hx-target="#htmx-result" hx-swap="textContent" data-i18n="htmxPing">HTMX ping</button>
+        </article>
+        <article class="service-card" data-service="rust">
+          <div class="card-heading"><span class="runtime-icon rust">RS</span><span class="card-status pending" data-i18n="notChecked">Not checked</span></div>
+          <h3>Laravel Rust</h3><p data-i18n="rustDesc">Laravel Rust · Tokio / Axum</p>
+          <code>/api/rust/compute</code><pre class="result" id="result-rust" data-i18n="waiting">Waiting for a request</pre>
+        </article>
+        <article class="service-card" data-service="go">
+          <div class="card-heading"><span class="runtime-icon go">GO</span><span class="card-status pending" data-i18n="notChecked">Not checked</span></div>
+          <h3>Laravel Go</h3><p data-i18n="goDesc">Laravel Go · net/http</p>
+          <code>/api/go/compute</code><pre class="result" id="result-go" data-i18n="waiting">Waiting for a request</pre>
+        </article>
+        <article class="service-card" data-service="fastapi">
+          <div class="card-heading"><span class="runtime-icon python">PY</span><span class="card-status pending" data-i18n="notChecked">Not checked</span></div>
+          <h3>FastAPI</h3><p data-i18n="fastapiDesc">Python · ASGI</p>
+          <code>/api/fastapi/compute</code><pre class="result" id="result-fastapi" data-i18n="waiting">Waiting for a request</pre>
+        </article>
+        <article class="service-card" data-service="drogon">
+          <div class="card-heading"><span class="runtime-icon cpp">C++</span><span class="card-status pending" data-i18n="notChecked">Not checked</span></div>
+          <h3>Drogon</h3><p data-i18n="drogonDesc">C++20 · asynchronous HTTP</p>
+          <code>/api/drogon/compute</code><pre class="result" id="result-drogon" data-i18n="waiting">Waiting for a request</pre>
+        </article>
+      </section>
+
+      <section class="panel secondary-panel">
+        <div class="panel-head"><div><p class="eyebrow" data-i18n="enhancementEyebrow">EXTENSIONS</p><h2 data-i18n="enhancementTitle">Progressive enhancement</h2></div></div>
+        <div x-data="disclosure" class="disclosure">
+          <button class="disclosure-button" type="button" @click="toggle" :aria-expanded="open">
+            <span data-i18n="details">Show architecture notes</span><span aria-hidden="true" x-text="open ? '−' : '+'"></span>
+          </button>
+          <div class="disclosure-body" :class="open ? 'is-open' : ''">
+            <p data-i18n="architectureNote">HTMX handles a single-service HTML-enhancement example. Alpine.js CSP build powers this disclosure. Vanilla JavaScript orchestrates concurrent API calls. Other frameworks and UI kits are documented as opt-in alternatives, not loaded together.</p>
+            <p><span data-i18n="rawResult">Raw HTMX response</span>: <code id="htmx-result" class="inline-result" data-i18n="notRun">Not run</code></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>Distributed Compute Starter</span><span data-i18n="footer">Independent services · Same-origin API · No database required for the demo</span></footer>
+  </div>
+</body>
+</html>
