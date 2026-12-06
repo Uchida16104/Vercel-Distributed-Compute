@@ -1,73 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "container",
   "services": {
-    "web": {
-      "root": "frontend",
-      "entrypoint": "Dockerfile",
-      "runtime": "container"
-    },
-    "php": {
-      "root": "services/laravel-php",
-      "entrypoint": "Dockerfile",
-      "runtime": "container"
-    },
-    "rust": {
-      "root": "services/laravel-rust",
-      "entrypoint": "Dockerfile",
-      "runtime": "container"
-    },
-    "go": {
-      "root": "services/laravel-go",
-      "entrypoint": "Dockerfile",
-      "runtime": "container"
-    },
-    "fastapi": {
-      "root": "services/fastapi",
-      "entrypoint": "Dockerfile",
-      "runtime": "container"
-    },
-    "drogon": {
-      "root": "services/drogon",
-      "entrypoint": "Dockerfile",
-      "runtime": "container"
-    }
+    "web": { "root": "frontend", "entrypoint": "Dockerfile" },
+    "php": { "root": "services/laravel-php", "entrypoint": "Dockerfile" },
+    "rust": { "root": "services/laravel-rust", "entrypoint": "Dockerfile" },
+    "go": { "root": "services/laravel-go", "entrypoint": "Dockerfile" },
+    "fastapi": { "root": "services/fastapi", "entrypoint": "Dockerfile" },
+    "drogon": { "root": "services/drogon", "entrypoint": "Dockerfile" }
   },
   "rewrites": [
-    {
-      "source": "/api/php/(.*)",
-      "destination": {
-        "service": "php"
-      }
-    },
-    {
-      "source": "/api/rust/(.*)",
-      "destination": {
-        "service": "rust"
-      }
-    },
-    {
-      "source": "/api/go/(.*)",
-      "destination": {
-        "service": "go"
-      }
-    },
-    {
-      "source": "/api/fastapi/(.*)",
-      "destination": {
-        "service": "fastapi"
-      }
-    },
-    {
-      "source": "/api/drogon/(.*)",
-      "destination": {
-        "service": "drogon"
-      }
-    },
-    {
-      "source": "/(.*)",
-      "destination": {
-        "service": "web"
-      }
-    }
+    { "source": "/api/php/(.*)", "destination": { "service": "php" } },
+    { "source": "/api/rust/(.*)", "destination": { "service": "rust" } },
+    { "source": "/api/go/(.*)", "destination": { "service": "go" } },
+    { "source": "/api/fastapi/(.*)", "destination": { "service": "fastapi" } },
+    { "source": "/api/drogon/(.*)", "destination": { "service": "drogon" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
   ]
 }
