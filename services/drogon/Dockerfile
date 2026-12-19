@@ -9,6 +9,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     cmake \
     libdrogon-dev \
     libjsoncpp-dev \
+    libmariadb-dev \
+    libmariadb-dev-compat \
+    libpq-dev \
+    libsqlite3-dev \
+    libyaml-cpp-dev \
     uuid-dev \
     zlib1g-dev \
     ca-certificates \
