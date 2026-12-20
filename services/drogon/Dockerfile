@@ -8,6 +8,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     cmake \
     libdrogon-dev \
+    libbrotli-dev \
+    libhiredis-dev \
     libjsoncpp-dev \
     libmariadb-dev \
     libmariadb-dev-compat \
